@@ -96,6 +96,7 @@ function startItem(it){
     try{
       a.src = u;
       a.currentTime = 0;
+      try{ a.playbackRate = it.rate || 1; }catch(e){}
       const pr = a.play();
       if(pr && pr.catch) pr.catch(() => { a.onerror = null; tts(it.text, fin); });
     }catch(e){ a.onerror = null; tts(it.text, fin); }
@@ -173,8 +174,8 @@ function tts(text, onDone){
 /* مخزن المقاطع اللي اتحمّلت: بنحمّل مقطع التشجيع بس في الأول، والباقي عند أول استخدام */
 const AUDIO_CACHE = new Map();
 
-function playOne(src, text, onDone){
-  const it = { src: src, text: text, onDone: onDone };
+function playOne(src, text, onDone, rate){
+  const it = { src: src, text: text, onDone: onDone, rate: rate };
   if(busy || q.length){
     if(q.length < 10) q.push(it);
     else if(onDone) setTimeout(onDone, 0);
@@ -182,10 +183,10 @@ function playOne(src, text, onDone){
   }
   startItem(it);
 }
-function playSeq(items){
+function playSeq(items, done){
   let i = 0;
   const next = () => {
-    if(i >= items.length) return;
+    if(i >= items.length){ if(done) done(); return; }
     const it = items[i++];
     if(!it) { next(); return; }
     playOne(it.src, it.text, next);

@@ -181,10 +181,13 @@ GAMES.count = (g, step) => {
     '</div>';
   playSeq([{src: letterAudio(l.id), text: l.name}, {src: questionAudio('count'), text: 'كام حرف؟'}]);
   stage.querySelectorAll('.choice').forEach(b => b.addEventListener('click', () => {
-    if(+b.dataset.n === n){
+    const tapped = +b.dataset.n;
+    playOne(numberAudio(tapped), NUM_WORDS[tapped]);
+    if(tapped === n){
       b.classList.add('good'); addStar(1); g.correct++;
-      playSeq([{src: fbSrc('ok')}, {src: letterAudio(l.id), text: l.name}]);
-      setTimeout(step, 2200);
+      const count = [];
+      for(let k = 1; k <= n; k++) count.push({ src: numberAudio(k), text: NUM_WORDS[k], rate: 1.2 });
+      playSeq(count.concat([{ src: fbSrc('ok') }]), () => setTimeout(step, 500));
     } else { b.classList.add('wrong'); feedback('no'); setTimeout(() => b.classList.remove('wrong'), 420); }
   }));
 };
