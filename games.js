@@ -101,7 +101,12 @@ GAMES.pick = (g, step) => {
 GAMES.match = (g, step) => {
   const picks = pickN(POOL(), 3);
   const left = shuffle(picks), right = shuffle(picks);
-  let sel = null, done = 0;
+  const matched = new Set();
+  let sel = null;
+  const clearSel = () => {
+    stage.querySelectorAll('.sel').forEach(x => x.classList.remove('sel'));
+    sel = null;
+  };
   titleEl.textContent = 'وصّلي';
   stage.innerHTML = '<div class="prompt">وصّلي الحرف بالصورة<small>اضغطي الحرف ثم الصورة</small></div>' +
     '<div class="match"><div class="mcol">' +
@@ -113,21 +118,30 @@ GAMES.match = (g, step) => {
            {src: letterAudio(picks[0].id), text: picks[0].name},
            {src: wordAudio(picks[0].id, 0), text: picks[0].words[0].w}]);
   stage.querySelectorAll('[data-l]').forEach(b => b.addEventListener('click', () => {
-    stage.querySelectorAll('[data-l]').forEach(x => x.classList.remove('sel'));
-    b.classList.add('sel'); sel = b.dataset.l; beep(660, 0, 0.09);
-    const L1 = LETTERS.find(x => x.id === sel); if(L1) playOne(letterAudio(L1.id), L1.name);
+    if(matched.has(b.dataset.l)) return;              /* حرف اتوصل خلاص — بنتجاهله */
+    if(b.classList.contains('locked')) return;
+    clearSel();
+    b.classList.add('sel');
+    sel = b.dataset.l;
+    beep(660, 0, 0.09);
+    sayTappedLetter(sel);
   }));
   stage.querySelectorAll('[data-w]').forEach(b => b.addEventListener('click', () => {
+    if(matched.has(b.dataset.w)) return;              /* صورة اتوصلت خلاص — بنتجاهلها */
+    if(b.classList.contains('locked')) return;
     sayTappedWord(b.dataset.w, 0);
     if(!sel) { beep(440, 0, 0.09); return; }
     if(b.dataset.w === sel){
-      const lb = stage.querySelector('[data-l="' + sel + '"]');
-      b.classList.add('locked'); if(lb) lb.classList.add('locked');
-      const l = LETTERS.find(x => x.id === sel);
+      const id = sel;
+      matched.add(id);
+      const lb = stage.querySelector('[data-l="' + id + '"]');
+      b.classList.add('locked');
+      if(lb) lb.classList.add('locked');
+      const l = LETTERS.find(x => x.id === id);
       addStar(1); g.correct++;
       playSeq([{src: wordAudio(l.id, 0), text: l.words[0].w}, {src: fbSrc('ok')}]);
-      sel = null; done++;
-      if(done === 3) setTimeout(step, 2200);
+      clearSel();
+      if(matched.size === 3) setTimeout(step, 2600);
     } else {
       b.classList.add('bad'); feedback('no'); setTimeout(() => b.classList.remove('bad'), 420);
     }
