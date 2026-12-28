@@ -84,9 +84,11 @@ GAMES.pick = (g, step) => {
   titleEl.textContent = 'اختاري الحرف';
   stage.innerHTML = '<div class="prompt">وين حرف ' + target.name + '؟<small>اسمعي الاسم واختاري</small></div>' +
     '<div class="choices">' + opts.map(o => '<button class="choice" data-id="' + o.id + '">' + o.char + '</button>').join('') + '</div>';
-  playSeq([{src: questionAudio('pick'), text: 'وين حرف ' + target.name + '؟'},
-           {src: letterAudio(target.id), text: target.name},
-           {src: wordAudio(target.id, 0), text: target.words[0].w}]);
+  const items = [];
+  if(g.round === 1) items.push({ src: questionAudio('pick'), text: 'وين حرف ' + target.name + '؟' });
+  items.push({ src: letterAudio(target.id), text: target.name },
+             { src: wordAudio(target.id, 0), text: target.words[0].w });
+  playSeq(items);
   stage.querySelectorAll('.choice').forEach(b => b.addEventListener('click', () => {
     sayTappedLetter(b.dataset.id);
     if(b.dataset.id === target.id){
@@ -114,9 +116,7 @@ GAMES.match = (g, step) => {
     '</div><div class="mcol">' +
       right.map(l => { const w = l.words[0]; return '<button class="mitem" data-w="' + l.id + '">' + picSVG(w.pic) + '<span class="w">' + w.w + '</span></button>'; }).join('') +
     '</div></div>';
-  playSeq([{src: questionAudio('match'), text: 'وصّلي الحرف بالصورة'},
-           {src: letterAudio(picks[0].id), text: picks[0].name},
-           {src: wordAudio(picks[0].id, 0), text: picks[0].words[0].w}]);
+  if(g.round === 1) playSeq([{ src: questionAudio('match'), text: 'وصّلي الحرف بالصورة' }]);
   stage.querySelectorAll('[data-l]').forEach(b => b.addEventListener('click', () => {
     if(matched.has(b.dataset.l)) return;              /* حرف اتوصل خلاص — بنتجاهله */
     if(b.classList.contains('locked')) return;
@@ -166,7 +166,9 @@ GAMES.order = (g, step) => {
     '<div class="choices" style="grid-template-columns:repeat(4,1fr);gap:10px">' +
       opts.map(o => '<button class="choice" data-id="' + o.id + '" style="font-size:clamp(34px,11vw,52px)">' + o.char + '</button>').join('') +
     '</div>';
-  playSeq(run.filter((x, k) => k !== hide).map(x => ({src: letterAudio(x.id), text: x.name})).concat([{src: questionAudio('order'), text: 'مين الحرف الناقص؟'}]));
+  const orderItems = run.filter((x, k) => k !== hide).map(x => ({ src: letterAudio(x.id), text: x.name }));
+  if(g.round === 1) orderItems.push({ src: questionAudio('order'), text: 'مين الحرف الناقص؟' });
+  playSeq(orderItems);
   stage.querySelectorAll('.choice').forEach(b => b.addEventListener('click', () => {
     sayTappedLetter(b.dataset.id);
     if(b.dataset.id === ans.id){
@@ -193,7 +195,9 @@ GAMES.count = (g, step) => {
     '<div class="choices" style="grid-template-columns:repeat(4,1fr);gap:10px">' +
       opts.map(x => '<button class="choice" data-n="' + x + '" style="font-size:clamp(34px,11vw,52px)">' + DIGITS[x-1] + '</button>').join('') +
     '</div>';
-  playSeq([{src: letterAudio(l.id), text: l.name}, {src: questionAudio('count'), text: 'كام حرف؟'}]);
+  const countItems = [{ src: letterAudio(l.id), text: l.name }];
+  if(g.round === 1) countItems.push({ src: questionAudio('count'), text: 'كام حرف؟' });
+  playSeq(countItems);
   stage.querySelectorAll('.choice').forEach(b => b.addEventListener('click', () => {
     const tapped = +b.dataset.n;
     playOne(numberAudio(tapped), NUM_WORDS[tapped]);
@@ -215,7 +219,10 @@ GAMES.odd = (g, step) => {
   titleEl.textContent = 'الحرف الغريب';
   stage.innerHTML = '<div class="prompt">مين الحرف اللي مش زي التانيين؟<small>بصّي كويس واختاري</small></div>' +
     '<div class="choices">' + opts.map(o => '<button class="choice" data-id="' + o.id + '">' + o.char + '</button>').join('') + '</div>';
-  playSeq([{src: questionAudio('odd'), text: 'مين الحرف اللي مش زي التانيين؟'}, {src: letterAudio(same.id), text: same.name}]);
+  const oddItems = [];
+  if(g.round === 1) oddItems.push({ src: questionAudio('odd'), text: 'مين الحرف اللي مش زي التانيين؟' });
+  oddItems.push({ src: letterAudio(same.id), text: same.name });
+  playSeq(oddItems);
   stage.querySelectorAll('.choice').forEach((b, k) => b.addEventListener('click', () => {
     sayTappedLetter(b.dataset.id);
     if(opts[k].id === diff.id){
@@ -238,7 +245,9 @@ GAMES.first = (g, step) => {
     '<div class="choices" style="grid-template-columns:repeat(3,1fr);gap:10px">' +
       opts.map(o => '<button class="choice" data-id="' + o.id + '" style="font-size:clamp(38px,12vw,56px)">' + o.char + '</button>').join('') +
     '</div>';
-  playSeq([{src: wordAudio(l.id, l.words.indexOf(w)), text: w.w}, {src: questionAudio('first'), text: 'الكلمة دي تبدأ بأي حرف؟'}]);
+  const firstItems = [{ src: wordAudio(l.id, l.words.indexOf(w)), text: w.w }];
+  if(g.round === 1) firstItems.push({ src: questionAudio('first'), text: 'الكلمة دي تبدأ بأي حرف؟' });
+  playSeq(firstItems);
   const picBtn = document.getElementById('wordPic');
   if(picBtn) picBtn.addEventListener('click', () => playOne(wordAudio(l.id, l.words.indexOf(w)), w.w));
   stage.querySelectorAll('.choice').forEach(b => b.addEventListener('click', () => {
