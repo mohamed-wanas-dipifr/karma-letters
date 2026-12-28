@@ -42,7 +42,7 @@ function soundAudio(id){ return 'sound-' + id + '.m4a'; }      /* صوت الح�
 function wordAudio(id, i){ return 'word-' + id + '-' + (i + 1) + '.m4a'; }
 
 /* مقاطع صوت الكلمات اللي عندنا فعلًا (letter:index) — الباقي بيتنطق بصوت الموبايل */
-const WORD_CLIPS = ["alef:1", "alef:2", "alef:3", "alef:4", "ba:1", "ba:2", "ba:3", "ba:4", "ta:1", "ta:2", "ta:3", "jeem:1", "jeem:2", "jeem:3", "haa:1", "haa:3", "dal:1", "dal:2", "ra:1", "ra:2", "ra:3", "zay:1", "seen:1", "seen:2", "sheen:1", "sheen:2", "taa:1", "taa:2", "taa:3", "fa:1", "fa:2", "fa:3", "qaf:1", "lam:1", "lam:2", "meem:1", "noon:1", "noon:2", "tha:1", "kha:1", "dhal:1", "sad:1", "dad:1", "zaa:1", "ain:1", "ghain:1", "kaf:1", "ha:1", "waw:1", "ya:1"];
+const WORD_CLIPS = ["alef:1", "alef:2", "alef:3", "alef:4", "ba:1", "ba:2", "ba:3", "ba:4", "ta:1", "ta:2", "ta:3", "tha:1", "jeem:1", "jeem:2", "jeem:3", "haa:1", "haa:2", "haa:3", "haa:4", "kha:1", "dal:1", "dal:2", "dhal:1", "ra:1", "ra:2", "ra:3", "zay:1", "seen:1", "seen:2", "sheen:1", "sheen:2", "sad:1", "dad:1", "taa:1", "taa:2", "taa:3", "zaa:1", "ain:1", "ghain:1", "fa:1", "fa:2", "fa:3", "qaf:1", "kaf:1", "lam:1", "lam:2", "meem:1", "noon:1", "noon:2", "ha:1", "waw:1", "ya:1"];
 function hasWordAudio(id, i){ return WORD_CLIPS.indexOf(id + ':' + (i + 1)) >= 0; }
 
 /* أسئلة الألعاب بصوت التطبيق */
