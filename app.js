@@ -48,7 +48,7 @@ function unlockAudio(){
     const p = getPlayer();
     if(p.dataset && p.dataset.unlocked) return;
     p.muted = true;
-    p.src = AUDIO_CACHE.get('ok1.m4a') || 'ok1.m4a';
+    p.src = AUDIO_CACHE.get('ok1b.m4a') || 'ok1b.m4a';
     p.play().then(() => { p.pause(); p.muted = false; p.dataset.unlocked = '1'; }).catch(() => { p.muted = false; });
   }catch(e){}
 }
@@ -188,7 +188,7 @@ function sayLetterAndWord(l, i){
 }
 
 /* صوت التشجيع: ملفان للصح وملفان للخطأ، بالتبادل */
-const FB = { ok:['ok1.m4a','ok2.m4a'], no:['try1.m4a','try2.m4a'], i:{ok:0,no:0} };
+const FB = { ok:['ok1b.m4a','ok2b.m4a'], no:['try1b.m4a','try2b.m4a'], i:{ok:0,no:0} };
 function fbSrc(kind){
   const list = FB[kind]; if(!list) return null;
   const src = list[FB.i[kind] % list.length]; FB.i[kind]++;
