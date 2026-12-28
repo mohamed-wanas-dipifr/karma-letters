@@ -1,4 +1,5 @@
 /* ================= منطق تطبيق حروفي ================= */
+const BUILD = 21;   /* رقم النسخة — بيتغير مع كل تحديث */
 const KEY = 'karma_letters_v1';
 let prog = loadProgress();
 
@@ -248,7 +249,8 @@ function renderHome(){
       (prog.done[l.id] ? '<span class="done">★</span>' : '') + '</button>').join('') + '</div>' +
     '<div class="row" style="margin-top:6px">' +
       '<button class="btn main" id="goGames" style="font-size:26px">ألعاب ⭐</button>' +
-    '</div>';
+    '</div>' +
+    '<div class="ver">نسخة ' + BUILD + '</div>';
   screenEl.querySelectorAll('.tile').forEach(b => b.addEventListener('click', () => renderLetter(b.dataset.letter)));
   document.getElementById('goGames').addEventListener('click', () => renderGames());
   paintStars();

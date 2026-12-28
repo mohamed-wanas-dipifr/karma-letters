@@ -119,3 +119,6 @@ button.loading{position:relative;opacity:.9}
 button.loading::after{content:'';position:absolute;top:6px;left:6px;width:14px;height:14px;border-radius:50%;
   border:2px solid rgba(0,0,0,.28);border-top-color:transparent;animation:karmaSpin .7s linear infinite}
 @keyframes karmaSpin{to{transform:rotate(360deg)}}
+
+/* رقم النسخة (صغير جدًا في آخر الرئيسية) */
+.ver{text-align:center;font-size:11px;color:#d9c8b6;margin:10px 0 4px}
