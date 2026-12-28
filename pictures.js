@@ -1,5 +1,10 @@
 /* رسومات الحروف: كل صورة رسمة SVG بسيطة 100x100 (بدون أي صور خارجية) */
 const PICS = {
+plane: `
+<path d="M50 8 q9 7 9 19 v9 l25 15 v9 l-25 -8 v13 l9 8 v6 l-18 -5 -18 5 v-6 l9 -8 v-13 l-25 8 v-9 l25 -15 v-9 q0 -12 9 -19z" fill="#8fc0f0" stroke="#5f93c9" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="50" cy="26" r="4.5" fill="#ffffff"/>
+<path d="M50 40 v14" stroke="#ffffff" stroke-width="2" opacity=".7"/>
+`,
 rabbit: `
 <ellipse cx="41" cy="30" rx="6" ry="16" fill="#fff" stroke="#b9c2cc" stroke-width="2"/>
 <ellipse cx="59" cy="30" rx="6" ry="16" fill="#fff" stroke="#b9c2cc" stroke-width="2"/>
@@ -27,7 +32,7 @@ father: `
 <circle cx="50" cy="32" r="15" fill="#f3c39b"/>
 <path d="M35 28 q4 -12 15 -12 q11 0 15 12 q-8 -6 -15 -6 q-7 0 -15 6z" fill="#3a2a20"/>
 <circle cx="44" cy="32" r="2.4" fill="#2b2b2b"/><circle cx="56" cy="32" r="2.4" fill="#2b2b2b"/>
-<path d="M44 40 q6 5 12 0" stroke="#b5744e" stroke-width="2" fill="none" stroke-linecap="round"/>
+<path d="M41 38 q9 5 18 0" stroke="#3a2a20" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M45 44 q5 4 10 0" stroke="#b5744e" stroke-width="2" fill="none" stroke-linecap="round"/>
 <path d="M28 84 q0 -22 22 -22 q22 0 22 22 z" fill="#3d7bd6"/>
 <path d="M50 62 l-6 22 h12 z" fill="#2f63ad"/>
 <rect x="22" y="62" width="8" height="20" rx="4" fill="#f3c39b"/>
@@ -385,8 +390,7 @@ tiger: `
 <path d="M50 54 l-4 4 h8z" fill="#e07b7b"/>
 <path d="M50 58 q-5 6 -9 1 M50 58 q5 6 9 1" stroke="#2b2b2b" stroke-width="2" fill="none" stroke-linecap="round"/>`,
 crescent: `
-<path d="M64 12 A 38 38 0 1 0 64 88 A 30 30 0 1 1 64 12 Z" fill="#ffd93b" stroke="#e8b400" stroke-width="2"/>
-<path d="M80 26 l3.5 8 8.5 1 -6 6 1.5 8.5 -7.5 -4 -7.5 4 1.5 -8.5 -6 -6 8.5 -1z" fill="#ffd93b"/>`,
+<path d="M64 12 A 38 38 0 1 0 64 88 A 30 30 0 1 1 64 12 Z" fill="#ffd93b" stroke="#e8b400" stroke-width="2"/>`,
 rose: `
 <path d="M50 60 q0 16 0 30" stroke="#4a9e4a" stroke-width="4" fill="none"/>
 <path d="M50 76 q-14 -6 -16 -16 q14 2 16 16z" fill="#4a9e4a"/>
