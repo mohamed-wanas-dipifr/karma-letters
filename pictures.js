@@ -1,25 +1,28 @@
 /* رسومات الحروف: كل صورة رسمة SVG بسيطة 100x100 (بدون أي صور خارجية) */
 const PICS = {
 horse: `
-<ellipse cx="42" cy="58" rx="24" ry="14" fill="#c98b57"/>
-<path d="M54 50 L64 30 L78 32 L70 56 Z" fill="#c98b57"/>
-<ellipse cx="74" cy="30" rx="12" ry="9" transform="rotate(15 74 30)" fill="#c98b57"/>
-<ellipse cx="87" cy="36" rx="6.5" ry="5" fill="#d79a63"/>
-<path d="M67 21 l-3 -9 l8 6 z" fill="#a06a3c"/>
-<path d="M77 18 l6 -7 l2 9 z" fill="#a06a3c"/>
-<path d="M66 24 Q58 34 56 48 L50 46 Q53 30 61 18 Z" fill="#7a4f2c"/>
-<circle cx="73" cy="27" r="2" fill="#2b2b2b"/>
-<circle cx="89" cy="35" r="1.4" fill="#8a5a34"/>
-<path d="M80 40 q4 3 1 6" stroke="#8a5a34" stroke-width="1.6" fill="none" stroke-linecap="round"/>
-<rect x="25" y="66" width="6" height="20" rx="2.5" fill="#b57a4a"/>
-<rect x="34" y="66" width="6" height="20" rx="2.5" fill="#b57a4a"/>
-<rect x="54" y="66" width="6" height="20" rx="2.5" fill="#b57a4a"/>
-<rect x="62" y="66" width="6" height="20" rx="2.5" fill="#b57a4a"/>
-<rect x="24" y="84" width="8" height="4" rx="2" fill="#6b4425"/>
-<rect x="33" y="84" width="8" height="4" rx="2" fill="#6b4425"/>
-<rect x="53" y="84" width="8" height="4" rx="2" fill="#6b4425"/>
-<rect x="61" y="84" width="8" height="4" rx="2" fill="#6b4425"/>
-<path d="M19 50 Q6 54 9 72 Q11 82 4 86" stroke="#7a4f2c" stroke-width="6" fill="none" stroke-linecap="round"/>
+<ellipse cx="42" cy="60" rx="25" ry="15" fill="#c98b57"/>
+<circle cx="24" cy="57" r="15" fill="#c98b57"/>
+<circle cx="58" cy="57" r="14" fill="#c98b57"/>
+<path d="M52 54 L58 30 L70 34 L64 58 Z" fill="#c98b57"/>
+<path d="M60 20 Q52 32 51 48 L45 46 Q46 28 55 15 Z" fill="#7a4f2c"/>
+<ellipse cx="76" cy="30" rx="16" ry="9" transform="rotate(18 76 30)" fill="#c98b57"/>
+<ellipse cx="92" cy="37" rx="5" ry="6.5" fill="#d79a63"/>
+<path d="M63 21 l-3 -10 l8 6 z" fill="#a06a3c"/>
+<path d="M71 18 l4 -9 l4 9 z" fill="#a06a3c"/>
+<path d="M64 19 q3 -6 7 -3 q-3 3 -3 7 z" fill="#7a4f2c"/>
+<circle cx="74" cy="27" r="2.2" fill="#2b2b2b"/>
+<circle cx="93" cy="35" r="1.5" fill="#8a5a34"/>
+<path d="M84 41 q6 3 2 7" stroke="#8a5a34" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+<rect x="26" y="68" width="7" height="20" rx="3" fill="#b57a4a"/>
+<rect x="35" y="68" width="7" height="20" rx="3" fill="#b57a4a"/>
+<rect x="55" y="68" width="7" height="20" rx="3" fill="#b57a4a"/>
+<rect x="64" y="68" width="7" height="20" rx="3" fill="#b57a4a"/>
+<rect x="25" y="86" width="9" height="4.5" rx="2" fill="#6b4425"/>
+<rect x="34" y="86" width="9" height="4.5" rx="2" fill="#6b4425"/>
+<rect x="54" y="86" width="9" height="4.5" rx="2" fill="#6b4425"/>
+<rect x="63" y="86" width="9" height="4.5" rx="2" fill="#6b4425"/>
+<path d="M18 52 Q4 58 7 76 Q9 86 1 88" stroke="#7a4f2c" stroke-width="7" fill="none" stroke-linecap="round"/>
 `,
 dove: `
 <ellipse cx="50" cy="58" rx="22" ry="15" fill="#ffffff" stroke="#c8d3dc" stroke-width="2"/>
