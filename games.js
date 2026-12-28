@@ -139,7 +139,7 @@ GAMES.match = (g, step) => {
       if(lb) lb.classList.add('locked');
       const l = LETTERS.find(x => x.id === id);
       addStar(1); g.correct++;
-      playSeq([{src: wordAudio(l.id, 0), text: l.words[0].w}, {src: fbSrc('ok')}]);
+      feedback('ok');                      /* الكلمة اتقالت عند لمس الصورة — منكررهاش */
       clearSel();
       if(matched.size === 3) setTimeout(step, 2600);
     } else {
@@ -173,7 +173,7 @@ GAMES.order = (g, step) => {
     sayTappedLetter(b.dataset.id);
     if(b.dataset.id === ans.id){
       b.classList.add('good'); addStar(1); g.correct++;
-      playSeq([{src: fbSrc('ok')}, {src: letterAudio(ans.id), text: ans.name}]);
+      feedback('ok');                      /* اسم الحرف اتقال عند اللمس */
       setTimeout(step, 2200);
     } else { b.classList.add('wrong'); feedback('no'); setTimeout(() => b.classList.remove('wrong'), 420); }
   }));
@@ -227,7 +227,7 @@ GAMES.odd = (g, step) => {
     sayTappedLetter(b.dataset.id);
     if(opts[k].id === diff.id){
       b.classList.add('good'); addStar(1); g.correct++;
-      playSeq([{src: fbSrc('ok')}, {src: letterAudio(diff.id), text: diff.name}]);
+      feedback('ok');                      /* اسم الحرف اتقال عند اللمس */
       setTimeout(step, 2200);
     } else { b.classList.add('wrong'); feedback('no'); setTimeout(() => b.classList.remove('wrong'), 420); }
   }));
@@ -254,7 +254,7 @@ GAMES.first = (g, step) => {
     sayTappedLetter(b.dataset.id);
     if(b.dataset.id === l.id){
       b.classList.add('good'); addStar(1); g.correct++;
-      playSeq([{src: fbSrc('ok')}, {src: letterAudio(l.id), text: l.name}, {src: soundAudio(l.id), text: l.char}]);
+      playSeq([{src: fbSrc('ok')}, {src: soundAudio(l.id), text: l.char}]);   /* الاسم اتقال عند اللمس */
       setTimeout(step, 2400);
     } else { b.classList.add('wrong'); feedback('no'); setTimeout(() => b.classList.remove('wrong'), 420); }
   }));
