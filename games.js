@@ -5,6 +5,15 @@ const pickN = (a, n) => shuffle(a).slice(0, n);
 const POOL = () => LETTERS.filter(l => l.words && l.words.length);
 const DIGITS = ['١','٢','٣','٤','٥'];
 let stage = null;
+/* مؤقت الانتقال للجولة اللي بعدها — بيتلغي لو الطفل خرج من اللعبة */
+let stepTimer = null;
+function scheduleStep(fn, ms){
+  if(stepTimer){ clearTimeout(stepTimer); }
+  stepTimer = setTimeout(() => { stepTimer = null; fn(); }, ms);
+}
+function cancelStep(){
+  if(stepTimer){ clearTimeout(stepTimer); stepTimer = null; }
+}
 
 const GAME_LIST = [
   { id:'pick',  name:'اختاري الحرف', cap:'اسمعي الاسم', color:'#ff8a3d' },
@@ -16,6 +25,7 @@ const GAME_LIST = [
 ];
 
 function renderGames(){
+  cancelStep();
   view = 'games'; backBtn.classList.remove('hidden'); titleEl.textContent = 'ألعاب';
   screenEl.innerHTML = '<div class="hintline">اختاري لعبة يا كارما</div><div class="grid" style="grid-template-columns:repeat(2,1fr);gap:12px">' +
     GAME_LIST.map(g => '<button class="tile" data-game="' + g.id + '" style="aspect-ratio:1.15;background:' + g.color +
@@ -27,6 +37,7 @@ function renderGames(){
 }
 
 function startGame(kind){
+  cancelStep();
   backBtn.classList.remove('hidden');
   screenEl.innerHTML = '<div class="stage" id="stage"></div>';
   stage = document.getElementById('stage');
@@ -94,7 +105,7 @@ GAMES.pick = (g, step) => {
     if(b.dataset.id === target.id){
       b.classList.add('good'); addStar(1); g.correct++;
       playSeq([{src: fbSrc('ok')}, {src: wordAudio(target.id, 0), text: target.words[0].w}]);
-      setTimeout(step, 2200);
+      scheduleStep(step, 2200);
     } else { b.classList.add('wrong'); feedback('no'); setTimeout(() => b.classList.remove('wrong'), 420); }
   }));
 };
@@ -141,7 +152,7 @@ GAMES.match = (g, step) => {
       addStar(1); g.correct++;
       feedback('ok');                      /* الكلمة اتقالت عند لمس الصورة — منكررهاش */
       clearSel();
-      if(matched.size === 3) setTimeout(step, 2600);
+      if(matched.size === 3) scheduleStep(step, 2600);
     } else {
       b.classList.add('bad'); feedback('no'); setTimeout(() => b.classList.remove('bad'), 420);
     }
@@ -174,7 +185,7 @@ GAMES.order = (g, step) => {
     if(b.dataset.id === ans.id){
       b.classList.add('good'); addStar(1); g.correct++;
       feedback('ok');                      /* اسم الحرف اتقال عند اللمس */
-      setTimeout(step, 2200);
+      scheduleStep(step, 2200);
     } else { b.classList.add('wrong'); feedback('no'); setTimeout(() => b.classList.remove('wrong'), 420); }
   }));
 };
@@ -205,7 +216,7 @@ GAMES.count = (g, step) => {
       b.classList.add('good'); addStar(1); g.correct++;
       const count = [];
       for(let k = 1; k <= n; k++) count.push({ src: numberAudio(k), text: NUM_WORDS[k], rate: 1.2 });
-      playSeq(count.concat([{ src: fbSrc('ok') }]), () => setTimeout(step, 500));
+      playSeq(count.concat([{ src: fbSrc('ok') }]), () => scheduleStep(step, 500));
     } else { b.classList.add('wrong'); feedback('no'); setTimeout(() => b.classList.remove('wrong'), 420); }
   }));
 };
@@ -228,7 +239,7 @@ GAMES.odd = (g, step) => {
     if(opts[k].id === diff.id){
       b.classList.add('good'); addStar(1); g.correct++;
       feedback('ok');                      /* اسم الحرف اتقال عند اللمس */
-      setTimeout(step, 2200);
+      scheduleStep(step, 2200);
     } else { b.classList.add('wrong'); feedback('no'); setTimeout(() => b.classList.remove('wrong'), 420); }
   }));
 };
@@ -255,7 +266,7 @@ GAMES.first = (g, step) => {
     if(b.dataset.id === l.id){
       b.classList.add('good'); addStar(1); g.correct++;
       playSeq([{src: fbSrc('ok')}, {src: soundAudio(l.id), text: l.char}]);   /* الاسم اتقال عند اللمس */
-      setTimeout(step, 2400);
+      scheduleStep(step, 2400);
     } else { b.classList.add('wrong'); feedback('no'); setTimeout(() => b.classList.remove('wrong'), 420); }
   }));
 };

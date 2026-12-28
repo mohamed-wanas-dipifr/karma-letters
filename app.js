@@ -1,5 +1,5 @@
 /* ================= منطق تطبيق حروفي ================= */
-const BUILD = 22;   /* رقم النسخة — بيتغير مع كل تحديث */
+const BUILD = 23;   /* رقم النسخة — بيتغير مع كل تحديث */
 const KEY = 'karma_letters_v1';
 let prog = loadProgress();
 
@@ -238,6 +238,7 @@ function addStar(n){
 
 /* ---------- الشاشة الرئيسية ---------- */
 function renderHome(){
+  if(typeof cancelStep === 'function') cancelStep();
   view = 'home'; backBtn.classList.add('hidden'); titleEl.textContent = 'حروفي';
   const doneCount = Object.keys(prog.done).length;
   screenEl.innerHTML =
@@ -258,6 +259,7 @@ function renderHome(){
 
 /* ---------- شاشة الحرف ---------- */
 function renderLetter(id){
+  if(typeof cancelStep === 'function') cancelStep();
   view = 'letter'; backBtn.classList.remove('hidden');
   const l = LETTERS.find(x => x.id === id);
   titleEl.textContent = l.name;
