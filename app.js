@@ -42,14 +42,26 @@ function getPlayer(){
   }
   return player;
 }
-/* فتح الصوت في الموبايل من أول لمسة (شرط سفاري على الآيفون) */
+/* فتح الصوت في الموبايل من أول لمسة: صوت ساكت قصير، ومش بيلمس أي مقطع شغال */
+const SILENT_WAV = 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YQAAAAA=';
+let audioUnlocked = false;
 function unlockAudio(){
+  if(audioUnlocked) return;
+  audioUnlocked = true;
   try{
     const p = getPlayer();
     if(p.dataset && p.dataset.unlocked) return;
+    if(busy || q.length) return;              /* فيه صوت شغال، يبقى الصوت مفتوح أصلًا */
     p.muted = true;
-    p.src = AUDIO_CACHE.get('ok1b.m4a') || 'ok1b.m4a';
-    p.play().then(() => { p.pause(); p.muted = false; p.dataset.unlocked = '1'; }).catch(() => { p.muted = false; });
+    p.src = SILENT_WAV;
+    const done = () => {
+      try{ if(p.src.indexOf('data:') === 0){ p.pause(); p.currentTime = 0; } }catch(e){}
+      p.muted = false;
+      p.dataset.unlocked = '1';
+    };
+    const pr = p.play();
+    if(pr && pr.then) pr.then(done).catch(() => { p.muted = false; });
+    else done();
   }catch(e){}
 }
 document.addEventListener('pointerdown', unlockAudio, { once: true });

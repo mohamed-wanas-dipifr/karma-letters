@@ -1,5 +1,28 @@
 /* رسومات الحروف: كل صورة رسمة SVG بسيطة 100x100 (بدون أي صور خارجية) */
 const PICS = {
+horse: `
+<ellipse cx="44" cy="62" rx="21" ry="14" fill="#c98b57"/>
+<path d="M58 58 q6 -16 8 -26 l10 -2 q2 8 -2 14 q-4 8 -4 16z" fill="#c98b57"/>
+<ellipse cx="74" cy="28" rx="11" ry="8" fill="#c98b57"/>
+<path d="M66 22 l-2 -8 l6 4z" fill="#a06a3c"/>
+<path d="M80 22 l4 -7 l1 8z" fill="#a06a3c"/>
+<circle cx="76" cy="26" r="1.8" fill="#2b2b2b"/>
+<circle cx="71" cy="30" r="1.6" fill="#8a5a34"/>
+<path d="M60 34 q-4 12 2 22" stroke="#7a4f2c" stroke-width="4" fill="none" stroke-linecap="round"/>
+<rect x="30" y="72" width="6" height="16" rx="3" fill="#b57a4a"/>
+<rect x="44" y="72" width="6" height="16" rx="3" fill="#b57a4a"/>
+<rect x="54" y="72" width="6" height="16" rx="3" fill="#b57a4a"/>
+<path d="M24 56 q-10 6 -8 20" stroke="#7a4f2c" stroke-width="4" fill="none" stroke-linecap="round"/>
+`,
+dove: `
+<ellipse cx="50" cy="58" rx="22" ry="15" fill="#ffffff" stroke="#c8d3dc" stroke-width="2"/>
+<circle cx="70" cy="38" r="11" fill="#ffffff" stroke="#c8d3dc" stroke-width="2"/>
+<path d="M80 38 l9 3 -9 4z" fill="#f2b01e"/>
+<circle cx="73" cy="35" r="1.8" fill="#2b2b2b"/>
+<path d="M38 52 q14 -6 26 2 q-10 12 -26 6z" fill="#eef3f7" stroke="#c8d3dc" stroke-width="2"/>
+<path d="M30 60 q-10 2 -14 10 q10 2 16 -4z" fill="#ffffff" stroke="#c8d3dc" stroke-width="2"/>
+<path d="M60 70 l-2 8 M68 70 l2 8" stroke="#f2b01e" stroke-width="3" stroke-linecap="round"/>
+`,
 plane: `
 <path d="M50 8 q9 7 9 19 v9 l25 15 v9 l-25 -8 v13 l9 8 v6 l-18 -5 -18 5 v-6 l9 -8 v-13 l-25 8 v-9 l25 -15 v-9 q0 -12 9 -19z" fill="#8fc0f0" stroke="#5f93c9" stroke-width="2" stroke-linejoin="round"/>
 <circle cx="50" cy="26" r="4.5" fill="#ffffff"/>
