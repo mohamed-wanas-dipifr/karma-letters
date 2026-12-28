@@ -37,7 +37,7 @@ let player = null;
 function getPlayer(){
   if(!player){
     player = new Audio();
-    player.preload = 'auto';
+    player.preload = 'none';
     player.playsInline = true;
   }
   return player;
@@ -48,7 +48,7 @@ function unlockAudio(){
     const p = getPlayer();
     if(p.dataset && p.dataset.unlocked) return;
     p.muted = true;
-    p.src = 'ok1.m4a';
+    p.src = AUDIO_CACHE.get('ok1.m4a') || 'ok1.m4a';
     p.play().then(() => { p.pause(); p.muted = false; p.dataset.unlocked = '1'; }).catch(() => { p.muted = false; });
   }catch(e){}
 }
@@ -64,32 +64,75 @@ function drain(){ if(!busy && q.length){ startItem(q.shift()); } }
 function startItem(it){
   busy = true;
   let done = false;
+  const a = getPlayer();
+  curAudio = a;
+  a.muted = false;
+  try{ a.pause(); }catch(e){}
   const fin = () => {
     if(done) return;
     done = true;
     clearWatch();
     busy = false;
+    setLoading(false);
     if(it.onDone) it.onDone();
     drain();
   };
-  const a = getPlayer();
-  curAudio = a;
-  a.onended = fin;
-  a.muted = false;
-  try{ a.pause(); }catch(e){}
-  if(!it.src){
-    tts(it.text, fin);
-  }else{
+  const playUrl = (u) => {
+    if(done) return;
+    a.onended = fin;
     a.onerror = () => { a.onerror = null; tts(it.text, fin); };
     try{
-      a.src = realSrc(it.src);
+      a.src = u;
       a.currentTime = 0;
       const pr = a.play();
       if(pr && pr.catch) pr.catch(() => { a.onerror = null; tts(it.text, fin); });
     }catch(e){ a.onerror = null; tts(it.text, fin); }
+    clearWatch();
+    watchdog = setTimeout(fin, 20000);
+  };
+  if(!it.src){
+    tts(it.text, fin);
+  }else{
+    const cached = AUDIO_CACHE.get(it.src);
+    if(cached){ playUrl(cached); }
+    else{
+      loadClip(it.src).then(playUrl).catch(() => tts(it.text, fin));
+    }
   }
   clearWatch();
-  watchdog = setTimeout(fin, 15000);
+  watchdog = setTimeout(fin, 20000);
+}
+
+/* تحميل مقطع واحد عند الحاجة فقط، وبعدها يفضل في الذاكرة */
+const LOADING = new Map();
+function loadClip(src){
+  const have = AUDIO_CACHE.get(src);
+  if(have) return Promise.resolve(have);
+  const running = LOADING.get(src);
+  if(running) return running;
+  setLoading(true);
+  const p = fetch(src, { cache: 'force-cache' })
+    .then(r => { if(!r.ok) throw new Error('missing'); return r.blob(); })
+    .then(b => {
+      const u = URL.createObjectURL(b);
+      AUDIO_CACHE.set(src, u);
+      LOADING.delete(src);
+      setLoading(false);
+      return u;
+    })
+    .catch(e => { LOADING.delete(src); setLoading(false); throw e; });
+  LOADING.set(src, p);
+  return p;
+}
+
+/* علامة صغيرة على الزرار اللي اتضغط لحد ما الصوت يجهز */
+let lastTap = null;
+document.addEventListener('pointerdown', (e) => {
+  try{ lastTap = e.target.closest ? e.target.closest('button') : null; }catch(err){ lastTap = null; }
+}, true);
+function setLoading(on){
+  if(!lastTap) return;
+  try{ lastTap.classList.toggle('loading', !!on); }catch(e){}
 }
 
 function stopAll(){
@@ -115,23 +158,8 @@ function tts(text, onDone){
 }
 
 /* يشغّل ملف الصوت، ولو الملف مش موجود ينطق بالصوت المدمج في الموبايل */
-/* تحميل كل مقاطع الصوت مرة واحدة عند فتح التطبيق (blob) عشان مفيش تقطيع */
+/* مخزن المقاطع اللي اتحمّلت: بنحمّل مقطع التشجيع بس في الأول، والباقي عند أول استخدام */
 const AUDIO_CACHE = new Map();
-function preloadAll(){
-  const list = [];
-  LETTERS.forEach(l => {
-    list.push(letterAudio(l.id), soundAudio(l.id));
-    l.words.forEach((w, i) => { if(hasWordAudio(l.id, i)) list.push(wordAudio(l.id, i)); });
-  });
-  list.push(FB.ok[0], FB.ok[1], FB.no[0], FB.no[1]);
-  list.forEach(src => {
-    fetch(src, { cache: 'force-cache' })
-      .then(r => { if(!r.ok) throw new Error('no'); return r.blob(); })
-      .then(b => { AUDIO_CACHE.set(src, URL.createObjectURL(b)); })
-      .catch(() => {});
-  });
-}
-function realSrc(src){ return AUDIO_CACHE.get(src) || src; }
 
 function playOne(src, text, onDone){
   const it = { src: src, text: text, onDone: onDone };
@@ -267,5 +295,8 @@ function routeFromHash(){
 }
 window.addEventListener('hashchange', routeFromHash);
 
-/* ابدأ تحميل الأصوات فورًا */
-preloadAll();
+/* في الأول بنحمّل مقاطع التشجيع الأربعة بس — الباقي عند أول لمسة */
+function preloadPraise(){
+  [FB.ok[0], FB.ok[1], FB.no[0], FB.no[1]].forEach(src => { loadClip(src).catch(() => {}); });
+}
+preloadPraise();

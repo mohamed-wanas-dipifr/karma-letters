@@ -113,3 +113,9 @@ main{flex:1;display:flex;flex-direction:column}
 .hi2{text-align:center;margin:0 0 10px}
 .hi2 b{display:block;font-size:26px;line-height:1.25}
 .hi2 span{display:block;font-size:15px;color:var(--muted);margin-top:3px}
+
+/* علامة تحميل صغيرة على الزرار */
+button.loading{position:relative;opacity:.9}
+button.loading::after{content:'';position:absolute;top:6px;left:6px;width:14px;height:14px;border-radius:50%;
+  border:2px solid rgba(0,0,0,.28);border-top-color:transparent;animation:karmaSpin .7s linear infinite}
+@keyframes karmaSpin{to{transform:rotate(360deg)}}
