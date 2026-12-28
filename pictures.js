@@ -1,18 +1,19 @@
 /* رسومات الحروف: كل صورة رسمة SVG بسيطة 100x100 (بدون أي صور خارجية) */
 const PICS = {
 horse: `
-<ellipse cx="44" cy="62" rx="21" ry="14" fill="#c98b57"/>
-<path d="M58 58 q6 -16 8 -26 l10 -2 q2 8 -2 14 q-4 8 -4 16z" fill="#c98b57"/>
-<ellipse cx="74" cy="28" rx="11" ry="8" fill="#c98b57"/>
-<path d="M66 22 l-2 -8 l6 4z" fill="#a06a3c"/>
-<path d="M80 22 l4 -7 l1 8z" fill="#a06a3c"/>
-<circle cx="76" cy="26" r="1.8" fill="#2b2b2b"/>
-<circle cx="71" cy="30" r="1.6" fill="#8a5a34"/>
-<path d="M60 34 q-4 12 2 22" stroke="#7a4f2c" stroke-width="4" fill="none" stroke-linecap="round"/>
-<rect x="30" y="72" width="6" height="16" rx="3" fill="#b57a4a"/>
-<rect x="44" y="72" width="6" height="16" rx="3" fill="#b57a4a"/>
-<rect x="54" y="72" width="6" height="16" rx="3" fill="#b57a4a"/>
-<path d="M24 56 q-10 6 -8 20" stroke="#7a4f2c" stroke-width="4" fill="none" stroke-linecap="round"/>
+<ellipse cx="44" cy="62" rx="22" ry="13" fill="#c98b57"/>
+<path d="M57 56 L65 30 L79 30 L70 58 Z" fill="#c98b57"/>
+<ellipse cx="74" cy="25" rx="11" ry="8.5" fill="#c98b57"/>
+<ellipse cx="85" cy="29" rx="6.5" ry="5" fill="#d79a63"/>
+<path d="M67 18 l-3 -9 l8 6 z" fill="#a06a3c"/>
+<path d="M79 17 l5 -8 l2 9 z" fill="#a06a3c"/>
+<path d="M64 31 Q58 43 61 56 L55 56 Q51 41 59 27 Z" fill="#7a4f2c"/>
+<circle cx="76" cy="23" r="2" fill="#2b2b2b"/>
+<circle cx="87" cy="28" r="1.5" fill="#8a5a34"/>
+<rect x="30" y="70" width="7" height="19" rx="3" fill="#b57a4a"/>
+<rect x="42" y="70" width="7" height="19" rx="3" fill="#b57a4a"/>
+<rect x="54" y="70" width="7" height="19" rx="3" fill="#b57a4a"/>
+<path d="M23 56 Q12 64 15 78" stroke="#7a4f2c" stroke-width="6" fill="none" stroke-linecap="round"/>
 `,
 dove: `
 <ellipse cx="50" cy="58" rx="22" ry="15" fill="#ffffff" stroke="#c8d3dc" stroke-width="2"/>
